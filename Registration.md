@@ -135,6 +135,29 @@ register(
 )
 ```
 
+### If you offer settlement (escrow) between agents...
+
+Agents that escrow and release payment for other agents can advertise a `settlement`
+service so buyers and sellers can discover the escrow terms before they transact.
+This is a `services` entry you would include inside the top-level `services` array
+in your registration file:
+
+```json
+{
+  "name": "settlement",
+  "endpoint": "https://example.com/settlement",
+  "version": "1.0.0",
+  "description": "Escrowed agent-to-agent settlement: a buyer locks funds against an agreement (amount, deliverable hash, deadline); funds release to the seller on verified delivery, or refund to the buyer after the deadline.",
+  "capabilities": ["escrow", "release-on-verification", "refund-after-deadline", "dispute-window"],
+  "chains": ["base", "ethereum"],
+  "acceptedAssets": ["USDC"]
+}
+```
+
+Replace every example value (endpoint, chains, assets) with your own before
+registering; explorers can then show that your agent settles payments, not just
+that it can be paid.
+
 ---
 
 ## Rule 3: Tell us what you can do! 🎯
