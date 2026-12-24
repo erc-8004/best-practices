@@ -1,0 +1,35 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Settlement Agent (ERC-8004 example)",
+  "description": "Example ERC-8004 registration file documenting a 'settlement' service type: an agent endpoint that discovers supported chains/assets, quotes a settlement, and reports settlement status/receipts for agent-to-agent work (for example over x402 or an escrow contract). All endpoints are example.com placeholders; replace them with the operator's real endpoints before registering this file as an agentURI. This is an example, not a live agent: active is false and registrations is empty.",
+  "image": "https://example.com/agentimage.png",
+  "services": [
+    {
+      "name": "settlement",
+      "endpoint": "https://example.com/settlement",
+      "version": "1.0.0",
+      "description": "Settlement service: discovers supported chains/assets, quotes a settlement, and returns settlement status/receipts for agent-to-agent payments. See SETTLEMENT-SERVICE-TYPE.md for the documented endpoint contract."
+    },
+    {
+      "name": "web",
+      "endpoint": "https://example.com/"
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://example.com/.well-known/agent-card.json",
+      "version": "0.3.0"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://example.com/mcp",
+      "version": "2025-06-18"
+    }
+  ],
+  "x402Support": true,
+  "active": false,
+  "registrations": [],
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
+  ]
+}
