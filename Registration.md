@@ -319,3 +319,22 @@ Here's a complete registration file for a production-ready crypto trading agent:
 ```
 
 
+
+## Settlement Agent Registration Example
+
+The following example shows a registration file for a settlement agent that exposes a `settlement` service:
+
+```json
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "settlement-agent",
+  "description": "An agent that provides settlement services.",
+  "services": [
+    {
+      "name": "settlement",
+      "endpoint": "https://api.timotheia.com"
+    }
+  ],
+  "active": true
+}
+```
